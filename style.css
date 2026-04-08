@@ -1,0 +1,352 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
+:root {
+    --bg-pink: #f8c8dc;
+    --accent-pink: #ffb6c1;
+    --deep-pink: #ef9eaf;
+    --white: #ffffff;
+    --text-color: #5a3d42;
+    --glass: rgba(255, 255, 255, 0.4);
+    --shadow: 0 8px 32px 0 rgba(239, 158, 175, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none; /* We'll implement a custom heart cursor */
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-pink);
+    color: var(--text-color);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+h1, h2 {
+    font-family: 'Playfair+Display', serif;
+}
+
+/* Custom Cursor */
+#custom-cursor {
+    position: fixed;
+    width: 25px;
+    height: 25px;
+    background: var(--accent-pink);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.1s ease;
+}
+
+#custom-cursor::before,
+#custom-cursor::after {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: var(--accent-pink);
+    border-radius: 50%;
+}
+
+#custom-cursor::before {
+    left: -12px;
+}
+
+#custom-cursor::after {
+    top: -12px;
+}
+
+#custom-cursor {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* Page Background Hearts */
+.bg-hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -50px;
+    background-color: rgba(255, 255, 255, 0.6);
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>');
+    -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>');
+    mask-size: contain;
+    -webkit-mask-size: contain;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Sections */
+section {
+    min-height: 100vh;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+    width: 100%;
+}
+
+section.active {
+    display: flex;
+    animation: fadeIn 1s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Page 1: Gatekeeper */
+#page1 {
+    gap: 2rem;
+}
+
+.password-container {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    padding: 3rem;
+    border-radius: 30px;
+    box-shadow: var(--shadow);
+    max-width: 400px;
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+input[type="password"] {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 15px;
+    background: white;
+    margin-bottom: 1.5rem;
+    outline: none;
+    font-size: 1.1rem;
+    color: var(--text-color);
+    text-align: center;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.btn {
+    padding: 1rem 2.5rem;
+    border: none;
+    border-radius: 50px;
+    background: var(--deep-pink);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(239, 158, 175, 0.4);
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    background: var(--accent-pink);
+}
+
+.interaction-container {
+    display: none;
+    gap: 2rem;
+    flex-direction: column;
+}
+
+.love-title {
+    font-size: 3rem;
+    margin-bottom: 2rem;
+    background: linear-gradient(45deg, var(--deep-pink), #ff69b4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.buttons-row {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    position: relative;
+    min-height: 100px;
+    width: 100%;
+}
+
+#no-btn {
+    position: relative;
+    background: white;
+    color: var(--deep-pink);
+    border: 2px solid var(--deep-pink);
+}
+
+/* Page 2: Celebration */
+#page2 {
+    justify-content: flex-start;
+    padding-top: 5rem;
+}
+
+.hero-title {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.birthday-countdown {
+    display: flex;
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.countdown-item {
+    background: white;
+    padding: 1rem;
+    border-radius: 15px;
+    min-width: 80px;
+    box-shadow: var(--shadow);
+}
+
+.countdown-value {
+    font-size: 2rem;
+    font-weight: 700;
+    display: block;
+}
+
+.countdown-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.gallery-section {
+    margin-top: 4rem;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.gallery-item {
+    border-radius: 20px;
+    overflow: hidden;
+    height: 300px;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.gallery-item.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.message-note {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    max-width: 600px;
+    margin: 4rem auto;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: all 0.5s ease;
+    overflow: hidden;
+    max-height: 80px;
+}
+
+.message-note.expanded {
+    max-height: 1000px;
+}
+
+.note-content {
+    margin-top: 1.5rem;
+    line-height: 1.8;
+    text-align: left;
+    display: none;
+}
+
+.message-note.expanded .note-content {
+    display: block;
+}
+
+/* Particle Effects */
+.heart-particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 10000;
+    font-size: 1.5rem;
+    animation: particleExplode 1s ease-out forwards;
+}
+
+@keyframes particleExplode {
+    0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(1.5) rotate(var(--rot)); opacity: 0; }
+}
+
+/* Music Control */
+.music-player {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    background: white;
+    padding: 10px;
+    border-radius: 50px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+    .hero-title { font-size: 2.5rem; }
+    .love-title { font-size: 2rem; }
+    .password-container { padding: 2rem; }
+    .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Tulluu! 💖</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="custom-cursor"></div>
+    <div class="bg-hearts-container" id="bg-hearts"></div>
+
+    <!-- PAGE 1: GATEKEEPER -->
+    <section id="page1" class="active">
+        <div class="password-container" id="password-section">
+            <h2 style="margin-bottom: 2rem;">Unlock the Secret 🔐</h2>
+            <input type="password" id="password-input" placeholder="Type the secret word...">
+            <button class="btn" onclick="checkPassword()">Enter</button>
+            <p id="password-error" style="color: #ff69b4; margin-top: 1rem; display: none;">Oops! Try again sweetheart ✨</p>
+        </div>
+
+        <div class="interaction-container" id="love-section">
+            <h1 class="love-title">DO YOU LOVE ME? 🥺</h1>
+            <div class="buttons-row">
+                <button class="btn" id="yes-btn" onclick="celebrate()">YES! 💖</button>
+                <button class="btn" id="no-btn">NO 💔</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 2: CELEBRATION -->
+    <section id="page2">
+        <h1 class="hero-title">Happy Birthday, Tulluu! 🎉</h1>
+        <p style="font-size: 1.2rem; margin-bottom: 2rem;">The world is brighter because you're in it. ✨</p>
+
+        <div class="birthday-countdown">
+            <div class="countdown-item">
+                <span class="countdown-value" id="days">00</span>
+                <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-value" id="hours">00</span>
+                <span class="countdown-label">Hours</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-value" id="minutes">00</span>
+                <span class="countdown-label">Mins</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-value" id="seconds">00</span>
+                <span class="countdown-label">Secs</span>
+            </div>
+        </div>
+
+        <div class="gallery-section">
+            <button class="btn" onclick="revealMemories()" id="reveal-btn">Click to see our memories 📸</button>
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- 20 images will be injected here via JS -->
+            </div>
+        </div>
+
+        <div class="message-note" onclick="this.classList.toggle('expanded')">
+            <h3>💌 Click for a message</h3>
+            <div class="note-content">
+                <p>Dear Tulluu,</p>
+                <p>Happy Birthday to the most amazing sister! You deserve all the love, happiness, and cake in the world today. I hope this little website brings a smile to your face just like you do for everyone around you every single day.</p>
+                <p>Keep shining, keep being you, and never forget how much you are loved! 💖</p>
+                <p>With much love,<br>[Nainee]</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="music-player">
+        <button id="play-pause" class="btn" style="padding: 0.5rem 1rem; font-size: 0.9rem;">🎵 Play Magic</button>
+        <div id="visualizer" style="width: 20px; height: 20px; display: none;">🌊</div>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="assets/song.mp3.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
